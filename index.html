@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Betriebspraktikum 2026 – Präsentationsguide</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #B41414; --brand-dark: #8E1010; --brand-50: #FBEAEA; --brand-100: #F3CBCB;
+    --slate: #283C3C; --slate-2: #4A5A5A; --slate-50: #EBEFEF;
+    --teal-50: #E1F5EE; --teal-600: #0F6E56;
+    --amber-50: #FAEEDA; --amber-600: #9A5B0B;
+    --green-50: #EAF3DE; --green-600: #3B6D11;
+    --purple-50: #EEEDFE; --purple-600: #534AB7;
+    --bg: #F5F3EF;
+    --page: #E7E4DD;
+    --surface: #FFFFFF;
+    --border: rgba(40,60,60,0.13);
+    --border-strong: rgba(40,60,60,0.24);
+    --text: #1E2A2A;
+    --text-2: #586565;
+    --text-3: #919C9C;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --shadow: 0 1px 2px rgba(40,60,60,0.04), 0 4px 16px rgba(40,60,60,0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --brand: #EC5757; --brand-dark: #F58080; --brand-50: #2E1414; --brand-100: #4A1C1C;
+      --slate: #C8D2D2; --slate-2: #9FAAAA; --slate-50: #1E2627;
+      --teal-50: #0C2620; --teal-600: #3FCBA0;
+      --amber-50: #2A1F0A; --amber-600: #E0A040;
+      --green-50: #14240A; --green-600: #82C43A;
+      --purple-50: #1C1A3C; --purple-600: #9B94E8;
+      --bg: #171A1B;
+      --page: #0E1112;
+      --surface: #222829;
+      --border: rgba(255,255,255,0.10);
+      --border-strong: rgba(255,255,255,0.22);
+      --text: #ECEFEC;
+      --text-2: #A4AFAF;
+      --text-3: #6E7979;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.3);
+    }
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--page); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.55; min-height: 100vh; }
+
+  .app { max-width: 560px; margin: 0 auto; background: var(--bg); min-height: 100vh; }
+  @media (min-width: 620px) {
+    body { padding: 28px 16px; }
+    .app { min-height: calc(100vh - 56px); border: 0.5px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); }
+    nav { border-radius: 22px 22px 0 0; }
+  }
+
+  /* ── HEADER ── */
+  header { padding: 20px 20px 0; }
+  .logo-card { background: #FFFFFF; border: 0.5px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); }
+  .logo-card::before { content: ''; width: 4px; align-self: stretch; background: var(--brand); border-radius: 4px; flex-shrink: 0; }
+  .logo-card img { height: 34px; width: auto; display: block; }
+  @media (max-width: 360px) { .logo-card img { height: 28px; } }
+
+  /* ── HERO ── */
+  .hero { padding: 18px 20px 4px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 13px; border-radius: 30px; background: var(--brand-50); color: var(--brand); margin-bottom: 12px; letter-spacing: 0.01em; }
+  .hero h1 { font-size: 23px; font-weight: 600; line-height: 1.22; color: var(--text); letter-spacing: -0.01em; }
+  .hero p { font-size: 14px; color: var(--text-2); margin-top: 7px; line-height: 1.5; }
+
+  /* ── NAV ── */
+  nav { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 0.5px solid var(--border); display: flex; margin-top: 18px; }
+  nav button { flex: 1; background: none; border: none; padding: 13px 6px 11px; font-size: 11px; font-weight: 500; color: var(--text-2); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; font-family: var(--font); -webkit-tap-highlight-color: transparent; transition: color 0.2s; }
+  nav button i { font-size: 21px; transition: transform 0.2s; }
+  nav button::after { content: ''; position: absolute; bottom: -0.5px; left: 50%; transform: translateX(-50%) scaleX(0); width: 60%; height: 2.5px; background: var(--brand); border-radius: 3px; transition: transform 0.25s ease; }
+  nav button.active { color: var(--brand); }
+  nav button.active::after { transform: translateX(-50%) scaleX(1); }
+  nav button.active i { transform: translateY(-1px); }
+
+  /* ── PANELS ── */
+  .panel { display: none; padding: 0 0 90px; animation: fade 0.3s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); padding: 22px 20px 9px; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap { padding: 18px 20px 0; }
+  .progress-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
+  .progress-head .lbl { font-size: 13px; color: var(--text-2); font-weight: 500; }
+  .progress-head .pct { font-size: 15px; font-weight: 600; color: var(--brand); }
+  .progress-track { height: 7px; background: var(--border); border-radius: 30px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 30px; background: var(--brand); transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+
+  /* ── MODULE CARDS ── */
+  .module-card { margin: 0 20px 11px; border: 0.5px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
+  .module-header { display: flex; align-items: center; gap: 13px; padding: 15px 16px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: background 0.15s; }
+  .module-header:active { background: var(--bg); }
+  .module-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 19px; }
+  .icon-brand { background: var(--brand-50); color: var(--brand); }
+  .icon-slate { background: var(--slate-50); color: var(--slate); }
+  .icon-teal { background: var(--teal-50); color: var(--teal-600); }
+  .icon-amber { background: var(--amber-50); color: var(--amber-600); }
+  .icon-green { background: var(--green-50); color: var(--green-600); }
+  .icon-purple { background: var(--purple-50); color: var(--purple-600); }
+  .module-info { flex: 1; min-width: 0; }
+  .module-title { font-size: 14.5px; font-weight: 600; color: var(--text); }
+  .module-sub { font-size: 12.5px; color: var(--text-3); margin-top: 2px; }
+  .module-sub.complete { color: var(--green-600); font-weight: 500; }
+  .chevron { color: var(--text-3); font-size: 19px; flex-shrink: 0; transition: transform 0.28s ease; }
+  .chevron.open { transform: rotate(180deg); }
+  .module-body { display: none; border-top: 0.5px solid var(--border); padding: 4px 0 8px; }
+  .module-body.open { display: block; }
+
+  /* ── CHECK ITEMS ── */
+  .check-item { display: flex; align-items: flex-start; gap: 13px; padding: 12px 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 0.12s; }
+  .check-item:active { background: var(--brand-50); }
+  .check-box { width: 23px; height: 23px; border-radius: 7px; border: 1.5px solid var(--border-strong); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+  .check-box.checked { background: var(--brand); border-color: var(--brand); }
+  .check-box.checked::after { content: ''; display: block; width: 5px; height: 10px; border: 2px solid #fff; border-left: none; border-top: none; transform: rotate(45deg) translate(-1px, -2px); }
+  .check-text { font-size: 14px; color: var(--text); line-height: 1.45; flex: 1; }
+  .check-text.done { color: var(--text-3); text-decoration: line-through; }
+
+  /* ── WAHL TABS ── */
+  .wahl-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding: 13px 16px 0; }
+  .wahl-tab { padding: 11px 6px; border: 0.5px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); font-size: 12px; font-family: var(--font); font-weight: 500; color: var(--text-2); text-align: center; cursor: pointer; line-height: 1.25; transition: all 0.18s; -webkit-tap-highlight-color: transparent; }
+  .wahl-tab i { font-size: 19px; display: block; margin-bottom: 5px; }
+  .wahl-tab:active { transform: scale(0.97); }
+  .wahl-tab.active { border-color: var(--brand); background: var(--brand-50); color: var(--brand); border-width: 1.5px; }
+  .wahl-hint { font-size: 13px; color: var(--text-3); text-align: center; padding: 16px 16px 8px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .wahl-hint i { font-size: 22px; color: var(--border-strong); }
+  .wahl-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.55; padding: 14px 16px 2px; display: none; }
+  .wahl-desc.show { display: block; animation: fade 0.3s ease; }
+  .wahl-desc strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 6px; font-size: 14px; }
+  #wahl-check-wrap { display: none; }
+  #wahl-check-wrap.show { display: block; animation: fade 0.3s ease; }
+
+  /* ── INFO CARD ── */
+  .info-card { margin: 0 20px 11px; border: 0.5px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 15px 16px; display: flex; align-items: flex-start; gap: 14px; box-shadow: var(--shadow); }
+  .info-icon { width: 42px; height: 42px; border-radius: var(--radius-sm); background: var(--amber-50); display: flex; align-items: center; justify-content: center; font-size: 21px; color: var(--amber-600); flex-shrink: 0; }
+  .info-title { font-size: 14.5px; font-weight: 600; color: var(--text); }
+  .info-sub { font-size: 13px; color: var(--text-2); margin-top: 3px; line-height: 1.45; }
+  .note-bar { margin: 0 20px; padding: 12px 15px; background: var(--brand-50); border-left: 3px solid var(--brand); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 13px; color: var(--brand-dark); line-height: 1.5; }
+  .note-bar i { color: var(--brand); }
+
+  /* ── ROADMAP ── */
+  .roadmap { padding: 22px 20px 0; }
+  .roadmap-title { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 4px; letter-spacing: -0.01em; }
+  .roadmap-sub { font-size: 13px; color: var(--text-2); margin-bottom: 22px; }
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ''; position: absolute; left: 13px; top: 10px; bottom: 12px; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 16px; }
+  .tl-dot { position: absolute; left: -23px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border-strong); top: 16px; z-index: 1; }
+  .tl-dot.done { background: var(--green-600); border-color: var(--green-600); }
+  .tl-dot.current { background: var(--brand); border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-50); }
+  .tl-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow); }
+  .tl-card.current { border-color: var(--brand); border-width: 1.5px; }
+  .tl-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 30px; margin-bottom: 7px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .tag-now { background: var(--brand-50); color: var(--brand); }
+  .tag-soon { background: var(--amber-50); color: var(--amber-600); }
+  .tag-later { background: var(--slate-50); color: var(--slate); }
+  .tag-done { background: var(--green-50); color: var(--green-600); }
+  .tl-date { font-size: 12px; color: var(--text-3); margin-bottom: 3px; font-weight: 600; }
+  .tl-heading { font-size: 15.5px; font-weight: 600; color: var(--text); }
+  .tl-body { font-size: 13px; color: var(--text-2); margin-top: 7px; line-height: 1.5; }
+  .tl-body ul { padding-left: 17px; margin-top: 7px; }
+  .tl-body li { margin-bottom: 5px; }
+  .tl-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+  .chip { font-size: 11.5px; padding: 4px 11px; border-radius: 30px; font-weight: 600; background: var(--brand-50); color: var(--brand); }
+  .chip.amber { background: var(--amber-50); color: var(--amber-600); }
+  .chip.teal { background: var(--teal-50); color: var(--teal-600); }
+  .chip.purple { background: var(--purple-50); color: var(--purple-600); }
+  .chip.slate { background: var(--slate-50); color: var(--slate); }
+
+  /* ── BEWERTUNG ── */
+  .bew-wrap { padding: 22px 20px 0; }
+  .bew-title { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 4px; letter-spacing: -0.01em; }
+  .bew-intro { font-size: 13px; color: var(--text-2); line-height: 1.55; margin-bottom: 18px; }
+  .summary-bar { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 15px 17px; margin-bottom: 13px; display: flex; align-items: center; gap: 15px; box-shadow: var(--shadow); }
+  .summary-score { font-size: 30px; font-weight: 700; color: var(--text-3); min-width: 54px; text-align: center; transition: color 0.3s; }
+  .summary-label { font-size: 13.5px; color: var(--text); font-weight: 500; }
+  .summary-hint { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  .bew-legend { display: flex; gap: 12px; flex-wrap: wrap; padding: 2px 2px 16px; justify-content: center; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-2); }
+  .legend-dot { width: 15px; height: 15px; border-radius: 5px; }
+  .bew-section { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); margin-bottom: 11px; overflow: hidden; box-shadow: var(--shadow); }
+  .bew-section-header { display: flex; align-items: center; gap: 12px; padding: 15px 16px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: background 0.15s; }
+  .bew-section-header:active { background: var(--bg); }
+  .bew-section-title { flex: 1; font-size: 14.5px; font-weight: 600; color: var(--text); }
+  .bew-count { font-size: 11.5px; color: var(--text-3); margin-right: 4px; }
+  .bew-section-body { display: none; border-top: 0.5px solid var(--border); }
+  .bew-section-body.open { display: block; }
+  .bew-row { padding: 13px 16px; border-bottom: 0.5px solid var(--border); }
+  .bew-row:last-child { border-bottom: none; }
+  .bew-row-text { font-size: 13px; color: var(--text); line-height: 1.4; margin-bottom: 9px; }
+  .stars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .star { padding: 7px 4px; border-radius: 7px; border: 0.5px solid var(--border); background: var(--bg); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; color: var(--text-3); -webkit-tap-highlight-color: transparent; }
+  .star:active { transform: scale(0.95); }
+  .star.s1.sel { background: #FCEBEB; color: #A32D2D; border-color: #A32D2D; }
+  .star.s2.sel { background: var(--amber-50); color: var(--amber-600); border-color: var(--amber-600); }
+  .star.s3.sel { background: var(--teal-50); color: var(--teal-600); border-color: var(--teal-600); }
+  .star.s4.sel { background: var(--green-50); color: var(--green-600); border-color: var(--green-600); }
+  @media (prefers-color-scheme: dark) { .star.s1.sel { background: #2E1414; color: #EC5757; border-color: #EC5757; } }
+
+.ic { vertical-align: -0.125em; flex-shrink: 0; }
+  .ic use, .ic * { stroke: currentColor; }
+  .footer-mark { text-align: center; font-size: 11px; color: var(--text-3); padding: 8px 20px 0; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-building-factory-2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 21h18" />
+  <path d="M5 21v-12l5 4v-4l5 4h4" />
+  <path d="M19 21v-8l-1.436 -9.574a.5 .5 0 0 0 -.495 -.426h-1.145a.5 .5 0 0 0 -.494 .418l-1.43 8.582" />
+  <path d="M9 17h1" />
+  <path d="M14 17h1" /></symbol><symbol id="i-checklist" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8" />
+  <path d="M14 19l2 2l4 -4" />
+  <path d="M9 8h4" />
+  <path d="M9 12h2" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+  <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" />
+  <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 9m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" />
+  <path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" />
+  <path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
+  <path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" />
+  <path d="M12 12l0 .01" />
+  <path d="M3 13a20 20 0 0 0 18 0" /></symbol><symbol id="i-building" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" /></symbol><symbol id="i-user-check" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4" />
+  <path d="M15 19l2 2l4 -4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+  <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+  <path d="M12 7v5l3 3" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" /></symbol><symbol id="i-movie" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+  <path d="M8 4l0 16" />
+  <path d="M16 4l0 16" />
+  <path d="M4 8l4 0" />
+  <path d="M4 16l4 0" />
+  <path d="M4 12l16 0" />
+  <path d="M16 8l4 0" />
+  <path d="M16 16l4 0" /></symbol><symbol id="i-hand-finger" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" />
+  <path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5" />
+  <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5" />
+  <path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" /></symbol><symbol id="i-calendar-event" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+  <path d="M16 3l0 4" />
+  <path d="M8 3l0 4" />
+  <path d="M4 11l16 0" />
+  <path d="M8 15h2v2h-2z" /></symbol><symbol id="i-info-circle" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+  <path d="M12 9h.01" />
+  <path d="M11 12h1v4h1" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 9l6 6l6 -6" /></symbol><symbol id="i-message-dots" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 11v.01" />
+  <path d="M8 11v.01" />
+  <path d="M16 11v.01" />
+  <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z" /></symbol><symbol id="i-presentation" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 4l18 0" />
+  <path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10" />
+  <path d="M12 16l0 4" />
+  <path d="M9 20l6 0" />
+  <path d="M8 12l3 -3l2 2l3 -3" /></symbol><symbol id="i-microphone" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 2m0 3a3 3 0 0 1 3 -3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3z" />
+  <path d="M5 10a7 7 0 0 0 14 0" />
+  <path d="M8 21l8 0" />
+  <path d="M12 17l0 4" /></symbol></svg>
+<div class="app">
+
+  <header>
+    <div class="logo-card">
+      <img src="data:image/webp;base64,UklGRvw9AABXRUJQVlA4WAoAAAAQAAAAtgIAjwAAQUxQSCkeAAAB8Idt2zMn2fbtM2mEEHqHAAECCdIFAWmR3jsYmpUeCwwdjdwCUuxSpPdIR4JdEQELXSkiPSSAtFBCKKkzOf44j6uc51zXDN5/RcQEwFcOjuk9ZcX2nw6cunwv71Hq0R8SP317VL/Y2qH4P+bwrvO+vuAmk3P2z+tW7P+RQtrM2p9HsvNPLoqr8P8JgRFNer/worfX9oaCQ77PImVTVrXyunKJ3rv+8/fGv9KrVZ0KoRZSpmnc1IVLly1fsXLVqtVr2gpN1hpcveh/gxsX1DF4rThWX0Dl2JfeXbx02fIVK1etXrOmIoC2a8XBejquFQf4H2WGL//22C0PWeEU5Rxt1jwkxf95o4h3RZMV3v1massC3hcc90smGYwXBpKZd1whGp+R+LWOYuNO5pHBOgDiSfxMj4vE9/2MqEn7PWSdqkXMukze+HhlI7sTc/Z/0KukVzVPJuMSiK7UNunVB2TcX6o3+zRZq1qRy3LIa48OK2h7ontrU+8Z5SG16J+CZjjWkpn+UdQ2slyVaq7LI6++/3ExH4CIDvQP8I6eHtL0XL2kPUSPJ5fXQZ+YMY+0M/46ql3NDyq9MJfsK3qzh7w+bZjDFyBKcRX2gsJ3iL392lMhMMolgi/RqP/0x8y/JjQl/se+1Rww6N8UTHhAVqxKwTm5ZImHGvkEROn91ZtB7FdFYaIRsQFDUcb2cluCYNyv6XeNrFmRHqlklZ5lJXwCosUFVEtlbhSHGrjM9DVUidi9AfCnHDPJqpWovJOs9O5op09AJ6LVKkPscKiyn+lpqD83GP5U2HaysTGPyWL/bOoT0OOXlerB1VDF+YipZ+gD5lGYPxVxjOyr8GayXvebPgHREpVmMRllypQtW658+QoVKkZEVKpUuUq4SUFLSXQXNvQrswsS1kXrnOsfNL1B9lX/AlnyymCfgN5WaBdjYryev2eyM2ZtPvaI2PUwEvCYWSrDRF+vWzbZ18gssug/yvgE+f3VuaGAiXkxhqoTO8V/qvOQbCt4PVn3lYa+AGU+o8xDL3jcFYYacC/6TSVTyLYK7SIrz4zzBehGhCq3lPPsagJjNfyswD1kWyUPk8XPdvoAdKKgIj8zN14yHG3ahUrQ1hPwmBkl45fROrf5fp+TbVU6Q5a/M8QHoCmKzGMewFxucxE2Ml2g7qbgADNfxmfQ6fL5RpFt1bpKNrjN6QPcCVfjeYZKyEgEP4a5VtSUhcxB/6hhrm3VSCNbXOIDUIIa1bk3VXAeEmiVKa8wuTX9ol/IrsqlkE2+6wOkF1XCcZu5X1oBNHAL1MmMWgz97A91IrsqfJxsM97+aIYScDG0L1oBfMJcKWwCkhhaUMzvcRy3q5A9ZJ+e/vaXUVyJ4IsM5a0Y07dN23btO3Ts2Klzl8rmFLoq0FIzauQydG/2sO5t2rZr36Fjp85duoT7IUPIppxbyU5z2toeuZRA3TTGaLw56MtQWxMw2M0YreN/BKfY1RxSP+/fw0mfv53w0crtu09kq0YPnra979VAzHV18A2TUsgE9M31i8aSTXXKV8rz24RuDcs6oTewzgsf78lUiW6V854zJyWfvpmnxuNgNVBysVuZKpkCLTQDT+3yg5w3bKp8Gqmb9fWrpWByWL8ND9Shr72nIuQXjf3fHrc0ilUEqD5xz+UsJTCVyW9tBtBs7tHref5Nc7KngL2kavr6vmGQGtJ1i1sVesnCxMgFj2XNUoYNr/Z0Y+3SQvHGYqS+oMZsJIBKjcUoPaKjeHSjxtqhAEo3FivpKdNYrOibva9A/oGpfZpWKuXloYbeJUXvjguGgtU+z1TkfgVrA8ruknRQrSeg56Tdn1oWFhzrUSNrblEoWmpGhhL0vdXBmZAvxV30iVI0SfZ8WgJWHHKBVPSsiYDC5TYpQcOsDkiQQl2fKE2W9KArrPltUvGHulC8wwUVMiIsD2uljHiitF/O1adgzVUyFXjQC+oXmOWRRz9ZX3iajLeeJJX2SHncABa9k+Rfegpe2fmePBppeRgr45MnSc+R1AGw6G4kf19JeGm1k/IeFLe8kDsSEp8kDZayCRYdkixveRC8NmyTNJpuedgg4YcnSRNk5FazqpEk2z0W3uxYIu1umOUNlXD0SdLHMhbDogOSZT3sBO92LJVFLsurLuHyk6SNMppb1RCS7OkGb3csk3Ut2OrCJTxSq/BT9XQXE6LqiSH66ol1gZAo04vpc1aqp12HiarHRuuKqicWZmrV01+3eqkgs4Kj6mlXEQLqGaxTPsC04rXr6Q5TaZ+EW06LcpySNRXe71gpiYZbHTLNu6ZKcP+ZXxy8TQaHCkdIrKUrgEQ30JBMn6JRY+yC785mk85s5gix+c31HCWxJ3ONjGceebu2geemrdxzxUM6dwrFybD7+pGPKhsIGzp789F0Mhir0nkJa2HRvUnyBlhh0G+SLgRYXZp5B9UIeesGmel1Db/OJ6MG6FSQjoOSxM/0DDxJhs0S8zZV0RE+L53MVOqhhHes6oiko6GWgLLX5dBAiwv0mLdNiSpHyFxvi88h40Zomo7fFaAlDq7gOjJRBtHxAhq1z5G5SpHEYRb1DMm9UREW+WyunBMWV4HM/0SFstfJiqaQmYayqmvtU4HGMwE/k2q0got+QFbW1aIWyMluCsscc1Nua2t7VsJ4BQL3Ef/3Klf3zrrLSys2WNvDvDNYsxbwnJvL2Tp7eB/tnkboZ63dJsyarLnyvMYe5j3ib65KGNpHu6mex2/w46Z/dpKjSCHsH+IPL32ja2fdxa2hnTUF3ZYzCnZuIbMkDFDgBWLdUx0wVYpeN9MEek8Ru6kKTNRDQzV+NKEcdFY4x2SHAqjiZrITwmCcuwu9PXKYHsI0YrOGwZttpztJPeH0D05LeFaBY1xPmOwtHYj9EaZyvwtpJbhv5eAFhp4F8DGxLphpBhKZaQCCrjGeZ+BLbZHTBX5BA5IYIa82sUdgLeuYRxVkNM4gIlrF7ZTUkosGkMbsd6gyiVkDoCOxSfClimRJ2QP/4BcJZyG/DzfIYg4yuyGj0usCxTJfShrGZBYAihI7GaosYD4A8DrX2qd6maQ+4x/0JokJCkzkwizmNjNXSlXnIeFsiLBFirPhv8znAJ7m2qhSNpUZCeBT5j58qk1StsEvqH5LRqQCS5gMiO9v0d/SiwoTe3SL0URdUaiXR0T0P2GDCUs/1vw2ndjU8gAGcN9sMTpRVzhfrEqjycnE1gXwDXOaWbFFfy3f5aaMvBp+QemLJPEPKLiLOcucIP1Dvag+ZzxbVwzwgZATDWCdCcbPVQeAKZzxnXrM3A4AZ5jdzB3SH+uz1CKZS+EPPHWaZI5W4RKzx2L6qlAbKJhCRLTPAayWNy8Y4nJvuFUDgDObSfSpXpNS2R945THJzC2hQjqzz2KGqVAfQGeBXgWWy7ufECRs84JTVQAgjNgNPtV2GX/C53P0/ZPkfgUVLzIXmT1pfJ7X9eaunTV6QlcjANgs3C2FxfKIvikAYCl3/qzRRablb+kZDDab2cecSeM9vo3jrox3fLxCXT+9QJI9zZQ4wGQx2kf0HGTq6wplsuW04F6DuVwToWw6EVEiFphQKViz5vBEj0CzAcziqsFULmsOny5Qb2heZS4y2jd8m9oks56PNGmPqb+fv08KfgwltzJUwbTvmc66qjLX5FThPpHSXMAogdp/akI56J3DPCgEjOI6yrgLfjRzo7jGASYr1IcaICMFPtJq8toLoWqM5Gabtp55VVdL5pgcXGS+ldKacfwhXFwkqQlDjYDq3OsqOA8KtE5jJkPxPlSCjM/8nfyWUDOCu1/YrE+YFbomMD9K+oxxN5DRhkHtXCKih5Lqcb0BnGOSQxVAPbdAXbimXGqgLTRfqfRg0xJltPF35kPV3Qz9HmnSBCa3mo6wW8wqSY3yBTpSSEIHDrMF3rxxXEMA0xj62KEAPmauFmacZxj6prQdvExKLzLtiIR7gX5OckFl6rgZepDQPSrAhLJZAh2qrVF+B7HNJGEVQ2njKzjN6qxR4KKsgm2mZzJ5IQAKJDN0vFcJeYWuCrScQXuObk3oHOn0iTIkfAH/5mEzqDuXM5HBYobcayc+37L3mwseErsXskpfZ4go7+oJ7cO6umugvUnX/9XMJc3jEDu5GSLKvHBC+1Nz0IehdgwSORN9lbIkcZp/c6cxVP5ETkQKY/ReY2molqqhO1tXby0kmmNizrMM+uRo6N5pEr5mUgoxgRt9q5YyXvJrrj0Ftcc9lIGSe004GwV5iNgtqZ+OUnfVGA7NtpfUqfxYoIUMnO/l+FI9ZXT0Z5IjoXq5ZekSEPD8UQPJ8aFQAehzIF9GnA68qkDOukbQWWDqJVUwmclvxQDVNzzynYbIqKNWxy4WWd4m/i4HLwxqM2zy+yu3J+lurQGg3ug1h87efJR24eiW8c0DYHx7khhlCKjQf8z0BZuStLcwHySJrfQ4FiWxzzArkwzuWDUrvk8ZGK0/eOx7S7claU8VCiWJ6/QFrUkSP9AACnQaMfXD1V8m6a7to4yWUVKtLLLIQfbwsBKeUNvKJAk58F/oSvf/fmZKSPVniLaV+6/nUwkH/Bu63+0/npUStttTnH2QZ+L/lfS1EaLVwf/lfCrhgD11sBXaHfIfzkwJqfbUzF5ou/O/m0kScuypts3Qkv9uRkugkrZUxW5o+n82Q2TUsaUStpPf+r+anjI62lKw7dClQgo0dOkeNyquY+NgY8ExPd9waTYV+rl0jx3cumqwjt4ul8vVW1cHl8vletFIyYY9412aGiHVYoeMc+lvJRRyiTV1tHeJIx1M8TYjPtjxd9qfm2a91CJMRyuXy+UaYaSRy+VyjTOtfOxwl+YIfQXrDxjr0msrLWW8ZEePYD+0WAEXGU9f1VRP8IgfLrlJ7zvCbjKcuzxS4zsiou90rSIiOq0joMeX5zJJNxO11k3GPxQqkBin1TyHxAEAUHVxJum9914pjY+IiG4YmUSiKY3W/vWQ9F7XKjxl97/5pKwFlZUxzY6O2RG19QainA5aXa+SUbOI8mYq0jSZDAufuMlMUyrdInEGAAx6TEZvNveCkl+TUa2R90hpC0KGhC/saJN3uH4wdd+JKw9UOeQd9KgZ96aHlCHqpsQLuWRKHJlrRtgxEr90AJhAJuZ2Va5mMpnkmE+KW9ERCfcCbehd75BYoNnYTVcUoHbeQX8xXchEGTdLKFAri0wpe1cVx1YST4QBiHVzOSfWv7f1nIehuxGKFTxLZo0j+0uUQG1saJDFiI72O9zS9irS+Gm+35IUxh0OoNhNbkfc0yWKaIbo+LUWW/vZ3suzBeqrwEFi97/SpnoRbeBlEvN39G9aS39pY9NJTKsMICCF2I3hEMv/ytAOxeYTe+WNNpWKaIYLMdncsoExwUF6lRnyWOmPTUuQ8ZkNPW1BACLWyqLmagRAu+B5gToAGE/i404wznwPnX2Yt+RFk5jZC0bnMjNgrq5++UJuSwDoR+zr0Aycz3gilSqZzSwrCMMrSMyKg1FlLHKAjFQbCrcmoM9tSV+ohveZeADnmIlQAHeE9fKmMZNgOIkJl1b/MYnDIf7A/AadwdcEmqnUeBJPB8Nw4UfMaNhabRlUz3auwqpQ9qSc+8GqvcX0ASqReDVQiT+FXfK2CpcCjB0V0iCr9GUS54O9wnTRg8nMDqW+Y3rBeEcSH4bbm+OujHds5wvrQoXLUqizal8J+VWBVsyXUMHxUFgt72dhK4x/KeQXlRT8O4m7ApgQj5AK3UU8wnGlTjOlTRjJLIO9YbuMP23nVQtDzD0py5UKaDKXxB8ADGWmKzGNxHfk/SnMMmG2QJuqyllJ4oViYKNJ/FkfrgsZSj0WrsPEOcwIu3tNBlW2m6pWhjFS0pwqnNC8T+ztagASmMf3DE7U8Vdvtt+wtw8R20TeJeFwolFgCEOUvDGRXfvBuAHVjIwlMSMGfFdmjYGjApVUqBSJ7nsG/wGwkekp/HNPt83UkrLUZlJhaYHnZVCMCkbPPw0AKxjD7+gw/gvk3ReMAyF/c/o9m+vqWuUWPJ2h+QYz08BOprFCjRjD1wEcYJoJ10lRS8JNGXk11WnXUdX5UlZbG/pJeV656xUg7lLsZm15znyz0CDXBKK8BnrukHijhFYCM9HASqaHQn3Nu85Ut71NMmi7OsoGX5TygsU578h4Tzm697ywV62/oyCvCJmGlnvNoONBOkYlC/RTgMaLzIcGdjKNFIoz7zbTwPZelkJNrGYsyfSUtzhslPGVCr9qpjDk7gVgG/PzAoOdTDrZHJpSijPXThkVgNZzE/cl32AfaVCcjrgGWQLN02jNbDBwlCkBfGjKRDPaMzcXGJwF4AzTWVi0gb1oS0WypOy1mKJ3peyG1b0kI1WFAGhWe9NNRHQ5EFjKTIGZzOG27M/Co4paScJeXZuEY3pehXRn7VdPM//Tg2EM9ecqM3sM3BAyAEwX0o2MYkL0NWRSYOLvzMuC5jJbwhYp1MVaPiCpL1lehAwKUAlYIVBnYDKz1LzvwT7lJiLarLVaOKdrn7BLKQD1mURdWM08qs0E5AnXA3QV8wjHAYwQco30ZIrrK54vuANNWMd8Yn/d5ZxwWkmVbCmZ4ZYX4JFRTK1RzOtAY2a/NCwRqK3Gh0KGrrPCJtUcmcLv+kKPC3ShqIAUgfrqmkbilwC6C1TMwDNMtD78JVAdE15i0sNsL+i2FBplIQG/kdQNsDzcllFZrUlMAuC8J1AnaaUzhNNB3DSBmuuo7hEWqhbiFrbrQ7X7An3rFL5kftMTcoN5F0Aj5nUDEcxMA/OYHSZUZOh128MCOTnNrGMOye1sA6dl1FUq4ADzPID3mXPRsjBFoAlcf+ZrHUtJfFO1oSTOMoBeDM0UOjM0VitoCYnuygCKZgvJUfoC7wq36umr6RZopMMQvmXckx3qdLCoZ+TQjYpW0Slfzs0AG/hNRgsFakXz7eb8RWxtAMXSBcpb1L9xuVKaBc0ISREelmeCbwq0vgQT9plHeFxMUlR9/b1mfJPNDDGC95n8XgCc5xnaGM5UPkDsdogbBMqcEBmsA58IlDujegEdWMbQ4VfbVCulWVyo6xGIDn06rF1b8Rtpgy0Kh+XQ0VBrqHib5L4LGzglo4sCxm8HA8CLjMF3zECcQBsYvMtQ+i8r31360y1il0DSITL3bhlDAfsEehANoLmbIffZrR99fZn4OxWYmo8EIsq/cYl9FiiXJohpl9geQJkURv91AfM4w7kSJlpVb0m00RICfyO5D4vbwR0ZserldwE7VhEcECiWKfIbo/9kWe/oB0Moe0Ogs4UBTOL053QBP8jDabcF0DFXQ3MQgGrXzMIyc65K+NSqHKck0VQLCNhEkj+EDQSTzBjlPDOhOTBNjWbMqUABBTYb2lUE3pD3PkxAqzyBkhwAXsg2dL0ZtLtlmIAWt0xAlZ/Mck54bMZhCSesCkNkebp7XcAGkpxdzg4qSSmhWM7KmtBZ/N2LKmCzQC4GaP6jW0f+Hx2hqVTOskiYgokMJQBAjZU5uu7NLAm9VT66ZwxlZ900BvT73m0KUHX+TWNJEqiKVQUkS6KHnb0s4AuSvRh20ElGnkNKvXj9Y+JaRgbDaKnabQaOiddsJPSIj4+P76arQrw4VAMo3OmdBYk7Nyya0bMEdIbEizFm9IvXP7p/04oB0AyLF6tr4aV4cVQIxFJtR32YdOrOn5vfe6lFGIw6isfEPj86nq3IAChas1X/UfFsFAeEVWvWa3i85ktaQEBEgw6Dx8TrXSzDZVUYKYvc47zKmUiy8yJtYbmM63gynCDjWqhVhSTLIloR5D1hm0n6cthB4B0Zx58QvSqDplgVusqjfSW9JeYfkn63pC20I5k/PiHqIuV+pFVhpzy69JR3DH5E8kfCDhx7pKz3pqBSpUqVcqBkqVKlgv2+GCl0spBVVcmURw96eUHIUlLwsNMWRpLUed7UkoioKNxE1NvvQ6oUSgqyKLytANGP9VRre5IU9DSCHVTMkNPlSdF8ObS3hEWFnFeBPGsjVIr5hpRcAjsod5ykZoU+KWoriS41sybEelQgyppXVJVSn+eRkleK2UHUJZL7A54UBaZLItpW3ZLwrhpEd13BKtScm0Fq5jWH9TkGpZHkN72qypw5c+YUwKw5c+bU8v/whTRy73kz0oKcexQhSk/sV0hO2Cu/k7JTYX2tDpP0Gl71hHGAPDE7df9uL48zhPJpqhBR1jfDSptVrMvKh6Tujw6rq/n2cZKfDG93Vm7bKSrwyUB4jhIWOMUYOuWrQ0Se3yd2f7qcU5ej1qsrz+STytdLw2vqlJRc/pk+b7y/4ddUUnKhrBfPiA6tKn+dEYdw1ed8dTqbiCjv4g/zm+jYfebMmTPTjNQ4w+4P1fHrmTNnznxkQgk9JXwtrLIrzFGKd187snNxwvT5X/xw5NJDUt39HLzHUtvLcpHo1Ch0ksStDqHcNg/p31dH4woR0XwjdYlP0PEvEdEmY0Ef6/koxNeKyLIr51b1vHsYfIL9UMqxg8S/CgJA8xtk+FF/FR5V0Eo1qfW/eq608bXwgV0hZI+dvA3fIFatmSTeigCAmg/JRE87BWidVrJJs6i+Vh2a43MVS7crFD5uHwvhG/wIpZ4nMedZAAj5m9hbH75QP2bAzNMM3SytQH5jjXMmHaa3tKbQnz4XJtsWyqXYxVanb5DfUKmGmczLEIcRu68c2ILrGJqjAP2hcdqc4h7ar/Ub5Zf0uQpctS1EpdnDnhD4BlugUtmrJH4C9hTzSwC05zN3Cki6TUQ0kDtpTn8iT0muuJsozufCK/aFmKt28EMYfIO8GiqFHCDxxwAmkthY6CyXI1B7Sa8Jl0OZY+YsI6Ih3EAiWuV7Ob60L0Scsb4NQfARPoVKa0g8VxRse+YAdK9mRkpqsI2IKIE5Yk4KEW3kEonoqu+FsBP2hZKHrW6+Az7CrkCVxpOYXhP8KGaavm7MPEmNIrOJ6FF54aApUURE9wIE5x0iohjfC1Vu2xcK7bK2BKhqfaeLQqFObsHdEZofMEP1NWC2SmqKuURE64TfTRkjUEvhWRLf8MHQOte+ELzewnJGwFe4XRUKxdwn0QXtL5nn9JVijkpqjvCbRJTfGMA+U5KYucJ7zDe+GEbbGDAiy6pSGsNXyG4Olc6TuAE6jzNR+hw5wj1JrYBhRER/ANhtRmAG87dwnHkY5IvhcztD/fPWlFQUPsMgKLWLuVBUx0EmRh8eC48ktQGcx4iI4oCfzGhOfCWgIvGtfTLnHDtD+GYLynVBaWvLjYdapa8I9K1TaxPTRl9REv+W1B5ArHA5FN+Z8T+N0cAIjVk+GTA028aAMY+tJrkpfIYrzaCYs2muQDO05jKD9T3F7ASQIiw0pxMAbCciSsDXZuzX+AbYqXHYR0PTm3aGykmWkjMzFD7DtyWgHF5n8ntqjGQm6OvIfALgsLDanG5C1WwielR+hwlF3BqZoSGPNDzFfTREHLMzoHuqdfxcE8pbl3uqA16ATQJlRHMdmZ/0zWXeALBT2GpOTwHziIjWbTOhF2l36Uja/X01hG2xNRScnWsNNwbCCy3reisoraPQaYHOhDM1GKqlJ/w+0w3AEuGcOX2YwjeJKP+cCZ/rWDRfxzKfDeh43M6A6E0e78t4rwh8hrS3isJLEPNQoB0OwZHMrNAznsTM4gCmC9TGlP4MhpO2gQs6UpN1pPhwcL54xc6AmmvzvOtuQlF4pyWlvhYK1fUgjqEEARMZ+ixIw5XHrASAZ5mrnc0YyDmPmxNJJkf5cECByfftDIhcmuM9NycVgrda0KmhgVBfFxYwni5CsRsM/T6oTpCzZr+dxGbFCDgmEO1IeKlDW7GV1hAOseaMMCvepwNKzE62M6DirFTvODAyFN5rNTc39nDAG/UFHxQovToAdMhniCg3k7RHg62bxehM13pRAztM2WZWko8HoE7CnzYGOJ5b/UC11JlR8Gorub11TAy8VR8ibgt0qhAAjMnT0DsXmn0zzXpVq1qOCc57ZmUE+nwAKr2++4FtASg4+PtMddJWxTrg5ZaQc+3E7g1v1nXAiw2gvUegLQLaXjVydyB0Pn3RpBFa+MCEJmR6C39ALFQjdtCEjzd997239/cGACHPzfwjT17GV2PrOOD9RV7x7iGdG0eGwwKN4B2GJgsIeum321rph94Ig25ntxXfHr2aY2i0jsK3jMX9ZvoQf8EHLNRl3lfn88x69NfGqU0C4EcGhIjQGcIGM2KRRnFvzxjarCTMDg4RgwFHiOjUgcAQMVDPk/Kg6F6TV2z7cf/fqXdzs9KSj//23eYFr7WLcOA/ewBWUDggrB8AAJBMAJ0BKrcCkAAAAAAlibuFvvgD+I/gB+gH8A+6NMiKeJfx7+b/qP/UPFBjvrL9Q/vX6sf23+6f4P5i+P+kHyf94/Sn7M/5z7x/vPGJ2F5gflX5v/d/6Z+wn9m/5n1W/n39i/sf7XfJT8+/9n/B/0f///QB+kP92/rv7B/2H/t/N56nf5R6AP51/M/9F/jP2x/nv/1+6f+2/7T/Fe4D9rvYA/of9Z/PH/c/zn/5fcF/hvz2/8X0Hf5f/qf//3A/4Z/YP9V9f/2y/5z/J/8f/x/6v/c//z/s/pF+4/7d/+35EP5p/N/vC/f//p/gB6AH/Y///uM/wD+U/nX80/QD+AfgP+h/8I/f3v8N9rl9a8f9IeYiSkWbUokNg7jf4Xx66xG6HPUPoOs1yMuVHSuQ+NPmTxptExqDkML2Knm6OCTthCFDUIwUSBxhAzOjxJnOLvrJ402iYsKAVm7z3JBmmlQW2dOgV/b1pcYa3F/wVBaDpIQp2UzpOlPgRbc+fX9LqDr3ypeEYCTIjJ68ravBHFBzqNId7zkgMOESSnP0fMA9XmaexhFsldwWmhATX83iGw03ZsQL9xYsLDpcHbhsUYmZyz6Y52L4/5/wxR5dU1pB00Ep3DVrmUWsqSBS2X1n6p4ZJi7qYLqKBzABXn5L/kglRSRkUG4oIw9i8bqaaoC60uMV6ut96vOVSesFwYA6BDOy6nAOe7vQlvU4H/SwIAoenHpI3DJzlhXtYIQnNaYBEqszC3wEMAkVw26OO1EaGnxQPf3FTYGF0KNInvqwZzaryVsHKkYtZ/LQ/6BQf1VV6NSrpQqu6RRG0Y+YYAD+/iol9CEQ07uM5mqI/q86agobEOgb2h8ojDoptPV/bgCF5klqbdseXdc4FkhdvGczq1o0WLHJ1PL5sjkhXp7BVx9EnAqneliIbkFbOEP/GgXOgcN2aNcJCii1Hys0OArChoONd7DbuSzI5hsnNrwYvgkXz6LpoWLH7bJGeAU1K+vPVBAILHG9magU/NG6530Lgo1rJAdGr08K99PD1FKIn4k66HNH3Q8+/70p8v/9sGT///0aDy6F5klqbdsgfQWMM6Mt0e/vEhdqpTqRI/MH38ZCA3Ly5Q7UK/GhwqZdnw//0hkH6QSd2+ELzX+j9PyMx/oxPTi+BLdSVEVmOCTTJr2w29Jyy+4gvW9BSq/t0ro1bfCDyIIvroR7q3Qn0KHLRnRwB0snd+Ubp80tTPsxDDwSyH40x3unkPfITsUjPJGoFrBuRFY6x4VHm7IaAx8vExwOl/Wjm8Rcf4HJucr/509EhCBFItlaXvp0HwmLQENbvrZ57tZWXzzZabDjKr27RblAjQ81HBJmEPUagsIiE3HYqkbYoH9qaCOJwAmwrK4vA/rayo1fHKakPKAyHKDAqyT/RGgtAYwgbAMcv39fke/AtbxoHuml44HMRM0DBYe8przRKkN2RNpxw76pVYS+rsC5i+OlulTDK6friVtR85rBOi9xamSvkKu+CWqGZ3FLKAbvVhTXFCrt/V2cAgc/50wur3K4nDZnTjf2efMho7yEo1mzE4YhJTIdSbJQQWl2aInDuOEt8UqL8HQHTXXMjeTiAY/3jPBwOXhTtz5gboRkzTbClEGW8oeQS0Sf3lFEwOsffxc10J2/3gbqpYFJGWsRsXJWAjEV0cLFAG70Sue5Uc8G+SxKny7m4qGafIbb6AlYOxcWO/z0Y/xg3sTLy9hn0IoTvsD5Mbyiz0IDdo+FREI7eo/Cd20FamzC7FFXTK8X+MMIjqWzvEMJJoBEsjv5D/Wm/P+TmTXLEyHRa0o/eo+WZD1V71rYGhWh9r+eMt6hFrZwCuFx3krVFEu7hB7uhROibwnpLVl+BKUAoM6MOlTgBHSO7c5D00FjAZPb/TkkZMh34/8vJ99iB3yW5Psrwxh8JxB4sqSjfvln75AgYvpKlMDWsMHX9nSi2qeGhrESpL5KtjIKfDE///3ldCGA+KfpuyrnxXpBpSxT860KeRJnMmUAABXOxKmSn5WhoKHn1anDPT5MdvB+Se4IM+UhagAuleFFXHhEbsJTI7gp7zYm7XSsQoYj0nyJuAAAZP0Hvsx2LZKUL6FYFYk935KPBxNoEumchcuozPSoRnNQAXSvCirjwiN2D78lXBAAHlFJrMsC42bnUZYYxpSEMPU38Y6mqNZ99K3GDGQiE5AS0a4SFFFqPlZob4wxGy3YAOgCjaHGDNQ608FJhsNqu/6fRpgieqysQPIF0wgPsQNzbpLzL2ZzO0Q3GmXq/GpqWeMVE8YQb97e0eaTtHWD/IXlt6lhhUeN84hjHxTtyBOhSQMKd7fLKjf94LV/307s4k59nd2FwI5lZryZOM9iZ428PoaYPptywMOoNyeeq+7TVAcplmOgFOsc5WH710geA6lp6r57fkOZwn/I3kNSGbseXfKzCyWUHc4+UENBO5Cdq1PLoPXB5pCXJFDCaDshyJB5lwTDB9m8W0VC+5QWlailIayLuKaom8rQIyGM562RSnlWrfroTA+RjrMDBrGXT27KDuaiBh8x4NbYuO8EnPlKsJiBUxGd4BQ8SDz/XaY4HsDSLvzjyJgv0R2CdS7hqMitgJFxFzxJb41D4q7qWzntezhrDbElG4Ztibsz9tuwYZnAVglbdMMWUCjeOMx3ujqfwIlOT2YS6eN0Iy0+sG/pok4xANILNNerNUcWy3NbQkOmbe4aerRMIHkkZzZKBDCNHt8aM3awIUZfnC8SN0jPUViwuhhHf+kmIS7UmUyWKVnVJ2AdFZs107Wb5LaZh1CHpSnWifiXJ6DiEQSjDLbS9I95ZaOEQpu2gloQMduS3ll47/KxKzK3NKzzdEcr03gWaJM20/0Z8ePzB5Pxa/AhFiiTra5sLwKKW6YUAzb9Bl3jOsm63Hk/KYQhPo5dxLT4WXnNWaXzzvAAeC90Pb3RsPo+wWjuvTwkjRc60XA2BtzvQ2bSH5LuYEFqN0upExffSNUvZ1/6G5fQ0Ujf1dwwfBTT54WUsMebw49xZNxbiTrQ3aXy7fWjS0VlCi/QgouTSZJKPBxLmJp98DhFWci9H0FR+RjqWh6Uu7MnCun4gM6UnYtOaA29ooBIEta/HKi0x18BjGb5tTCnmLAeHxmciWiym5zoJ5Jm/0NfkSTSV6m3pXuwnKt2f46UR4XyKooLtezxND3b1PjM5EtFlNznQTyUImsL4sgk0ofneyvUA9/jf48jBwyLcHewa52r6Z+HKOatpxXYjuHVIKpHzzgSUyOTu7rChwoqbgsgIZaPwhx1GOGYH4d2Qzz909pfLqF2vLr9ICaJpjHTpnTN0OqH0zEnkGEN1LNQkk+jBHOz57I8yybXXraNbczqw6TFtnVnCPa4h0jgY4F6PWEG+Cio+1t1oWgR0Kf0LeI4z9YNxuTnKBclmt8H+qOMVirwXYjk3X6EpfoJhFE7DxbNk9oe1+qBjTjvdjj5C3jEh6+kVqGE2KtdXJwqvJSchvTcmB9/+4mA/eNB3Y+iadr7TCldn3ZKhoktpeY+Gikb9A6c8c/3iYCK85zRJqBPh4Bh6SeVzfW+K6tmaCPs4CoUVmipq3XUVLf4tHup3nhprzVbfVpAfs3VSz2Vhn13GSMWwpXb+p8quhl3paPeYdxp2skATFpY25xQcSTWvBUwJKGjObMoRzNSpSqL/RCJ/ZOikv6V/C8FarScZXsWfWUaAjlvl3PpNfFP3zuFShQ5mvD8QJC5y/PUa2u3zjChsO32kpCHXiEDDY5fGf3WKaE/zEXQSFuYV/nLfQwqvK7fn6ZlD02KBgONCabqweKxnLaKTc+o/ebKzekJ5cbzgI5UkzEXjmZn2BUjfJeIPcyXQ22KLUpxRVWesHs+pA/wjHwh9jAwlTYXiSqOjg9wYGlALqIa1r0KFeNDE7QASz5njDWhgX60k+8xANgW/NBFY/Dx19Bg2gJH9M42Vnv18jAGMIGwwDjn1NWodEjUZ9kz9v8uMVJODatoEyOTsIbfjs4ePDU+zLTBvW9NXWWuFJ51Cfdc/qwRj5nF0/lpU8UfHhAHPONSQF9sYAv7D1YE/RtEMlSRROaOQr1S7SEQ9myKWACmPO+zx4+pcpULsrle6SgAzoHDfQAAAAKdJyUBSGFvvcgE4wODa8f0Hy2e7Y72oeyDXnDJwB0YCUun7PCaqZjX4AmmvPfDTWhghgkf17cfeqbydSs6p7bonbAnisVc4UtbS96dExzfjGtkk6zZTbT5Y6zE82PHgFrJXqlppROmXXhwwv5WEi/zmDqXxT8BbBOtMReSWjJcqxrV7A6EUPQoU3rUVVyTN6Dpd73BRq2VBpZJljD1RMpc60bsQrQ6Y8Ifm7ahaul61gFbAkHAACYPRPloyUGfkVHWeWkBpv4n+eSvSlZW1VwF4Ji7QMHBnEtmqJf3+A9iCmGoi+SVqRPhzig+OTWCW8z////eVWyELGjXkVlqnCi3aKZgrOohVb+RZrSXmMSLbjVmI/Jnhc87+zLoIyp+dmQICPNjqK8lAbrqjqQaLksWJH+t7iQMCvW0o0VTgbp12RxWGCWa/eSwpLwokfGV2OXto1oYvS4+RXP4M3hogNHGXxT9cK1QZheny2KhCQqExDuX5ECthCypbNdJp/gw0vrwVuFSPpQGbJOpq7Qa1uL7KLg3lIFJf4vtMQ2F+9v/nSI8yd04xXyP/+p0XgvrJWkfAWnfqhH+zpkWjSlusfOt2NlSYG2uykipNOiM4IZSxXBfNHCa3xX+oETuuCGWIGypcV+ZZIA07hpKavF28KvyBh17lrDth0n6Kx5etaLpKwJBNO3rI8UUNkbqCaXOaU3ufrBssjnfZfbxcoliyI9KHgGB90K/s/ab8ZmgqytuN3RDMZaE4h5/U6O4L1KmJDHxAYbAeci8Oaz4ZPbcBpkXOklLocr4h/AXcyq85L20FUc1bQvqrDhTNomPLOP2wq7ZQM5X8vEMJJoBFnTqof0WLzedVZfQAqfK4wfUacWNML/H6pjtOhiFuGNot/0MYLMHYBGr/lxMBdEcRIvVTaiiDdHXhDG9fPb8hzOE/5G8hqahNyPMjesqvFmspYJZGJzlrnd4ndaoIIKDf6Ls+Mol/XB+mDz3jyBzHfPNIkI5iyktADfCqkAKGh3IPz9dcKSccAXxuyhW+DtFI5FCTCEBNaBSAo1dwOUjxe5ITL02YED2uOW0d79UrLXYLYfqAhrIdqnAu5gh5uaFSACE/QxHREISZ5ahTxHT52Kph29AvL+LI5wKdR9HrrWC3LjPD13FnS+mJqd31HzXz6D2GVnEv3JRv3/7iiJw5/I9Uw79k4iKn1ueSjHHHQbEGXj053k4tTtW0nzfX5Y4GV4NzQJ698pHuhPXxSDe/4jqcJs3BcFuXQqLvy4/HAFu6L4me6mwYijHhiUW3ycwcSwnY0z56zJckDt3+xY0F7TTvaAl6FUNloDE8CrT89EUIrMOlaQUffe1Q7OB+CXG06QvNMB7k94ZSZ7yPu8ZWoMIQiad23j7Skkks3X/riPy1dcGZtjQxJQjlEkdqEnpGhQeCt94cmojs+9PUALwKrKnTZN3+0BfWFtwWPX0zqJdR3cQSD/X4T2n0y16lhsI9Ads6ijxuIhfoIATCZRvD/n3lDqr6N6Yvqy3EvSDj6IlNj/mAcr86UL4oncXnnANzTZ0/IhdidrAk6FFjjJESDKuJySXt9cx7aJGR4I8ATYgsbWsZ2mcI3xEuMp9NkPMK7EibHRoIbMtJPGWIWWs03CrypKsM9mxNiYSQyVI0r84mj6NoMbIdjr8qSsb0OzK9vxdoXizPk3UHDlCbI8/2O9FkmNAoG35jBr1gKta9iK5nqoBgNA4rFjbyV+WIdEexItxTDiaUC5y/PUa2yfgR1u1u04BN7Oc8G5RulBx8Nkm/x9flzRbmTKwQ7U4weL9dEiain7QsJ7BiP7JP8QC+BdN51vdTGDX0s/Tzl7+A4h0qMpS9uHAHMQWAgJiw0dFUNBlVVFbkbnrrx+G6xgUShBiHgvQn2velQmSCKr5HkmHXjMMSKTBw0XUMtnAIb9DT5Xw8EpKJ4rFTJvutxJJPupsAWvfUTP+pHge62Wx9pkxUDwDc2ypFWNkmcEPZw39mkHRamexqGaEhuF935WXFgt+diLwR1PP23vov+EqKpZHcICGvph7pytmJwuYbpQPljVxo5CSx2ogeHw3LrzzhvBQYRZ8alsI/f8niS34xXbvzro5YiBDB6iOIcfBCGhNLn+gdmyQWAAsRE+ztQNeu2gSGeYB4k6J1/FaU6VryhMmFW1Pxiqp8dI7uKz6dwAv+8XFveFqH1SktFvh6nLJQx70cQil2lFsUjeeDM42Wh3ZgVScFVjhgUZD617cd3azIlq0kHjV3NADw9u/elEi/0M0SCQtBvbPug14kYetkrRi2KElrELigRSM9IVWYsdG9/XRTmsBMk6XY06EH4QGnyUPs09C5TBwXVP1XCbNbQXjFcPflB9rbcGB/T2EnmJubivtAz9E+jnoY9asOSlrwWM/65cytB8bOryeA59pgKrCmuKFXb+rs4A/67jFY5B07Gjcf+RvZ+tZS4FiPS+47olD1rNys4GGO2PTL5AmLLxBlJNd1IzP9SYib+D0pmp7lbnqCCrvS4yd0A4xB4TQq6Ker/W2h1umFAM01gyxnWqvtt/WTVMfzRcjbUPdZclF3c2bd34sh0Q/ZWWZ/1NilLZRQLI2pZQEDc9fSm/j4u/x2ggknlGR0ZcxutwkL5x9G1M7AnP96ZdZHBA9bCeuCJTZ4M9QMTufmLdCFo7jEiWRY7YI06SlRhXtNJ0cekRuv4FktBXoPtULaZ7MeglqXwxoNKKd1cBWZwXzN84WpQF2vX6RYnR3zm+C2uaya+DYWhMzfHKu2NAMys3mDxFkDEd0q3R2E/NGrVTPPY4EtWUmMelAd7L358jSgM/AMd6hNAlN6wWKA/qPrJkz3VEVJBg9CTDqYsqWGcuvH/Kwr/tmCpS74RTA0nCqmMOeZDaD78PLJNGQLcDmWzR0VdgZI6NCqQZDi8/bhkLXXby4XdgLZigyNLmLztG80JP8gynoomtrNEq0QZALJXIFCabXjfJxO2FT577TXpa7UfyyXDd/hV8MehlaEVhUeuakpCL9AQsM3E9SA5YzzsmxR2bAh1YBpn8PwHUnkQmniquObwpyV5CN98d+4fepgCWfoBHfbMuTo09UoWr5Yb05CiZQn5pY2hm7W/q9plzjrIqQHzl65zJkQkrYms1WUzzGqLQKo38GbtZrJ96+lH0XIX0pw6z1cAe10SQwhtXlZIyH7GnUQKLE9W/hj8XrwJMMxybUwhD/fb8TM6SOa/SteTmTV8vGEMcIuXX5aA0C4jqDxpbn/4hBgzQwo0/PsyVZ77XfFK8JM/0rqk/y4dhCVtNlifN1NKfsnZWvr6MquPvxK+dI0gU6Gbe+Q2ZMFVwXYjk3X6EpfoJhCLU62wExa1ifMazn3Nsty2QToIGsMtPGPEe3Jfp+sROMo48iHUPsiF8ncBMk0SdBFF0RS40JNKAoO6VdGi4sl52NWJwcR7R4rvoiM+Z/rS9EHZWnmY03IW0sTwvk7gZXvcMyH/kqulJTr7HhF7+hCSPneAm5zcoEkAkHr3MjnLNRYsRG4wNOSfRcZeVOi+mJUboX9fj5H4/mcoF3q64WuTOt5zS/P8fP0MbHfd4SHef7XJevjK76hqcmNm6sQKhbb24jQr5d1wqYJuaQ1Y0xEeXFi6xTFlt1W7IoF5F8g0xWUAohqOm7ylXE3DpbmYb/uV+tFy8LKmyc0RMTzfQzIc8H6wlRChzTNPem1/70hTN2wUrKKrxpIaBkYqMckI4peDTs3+iNEjbNhP5+Hjvq4ioRg1lLtdS1qhPXCsdB3jghayYEYZq3FA0kvlAMXtPvu/ZrdRC0z99SLOXXhoBPS3TtR7bEgYmn+w/5jnylG0YwlUWxe2Prx8Q7tPiGbgNWjUTq2km2CozoA7k3A7wyfgLvGgR5srQxHXJFP/HiHKeu+1otn/o7hOAxGbLtuPbAz/8gl7Dthwo0KnVURtSrgudKtBkOE57ODK9tTLo+k1fRa6FdKomCEs6KoxdzGJ8i8zimit/yKGUsicjjL5BeAnHTb+CTLTqszlRqa5PT7Lpn8CKYfI0rDKbJLtDp0bUj+6zXELi2qRUVSf0STnUFgAo1uOJBIOAgMCEGd/dGSjXaXOLC3ZycWFuzjzb+5auZVQVUrZjWvg+lQWEmVjy87VYnEufEibghZ7XJLDh7RxjDUY+qMmBkLhMT2/qkgVtINZuhqlax69vVHiJIetlPFWP4rBspICVf57ZJAC8qmRKmoCNcxUGAm0LHgc48xgGg4gG5GFdqBIUUkm0savoFaQiZ5nA3ZUtISARbrK//AkwxLKMj6U4egCIycYsKdQ+Sw4iH3AcZy7gkviqF5ctGB3owXd265AGh+YtIu6TnLKgfkhtw1DWNG1T5CRkNVRmhMdF1PzkI7/SmPrRB0F/xLkfGNy5X6+NcZyEllli9JTZvuVIr6S0SSHMe+aNYPiAlVXEhybYyChipgRLxUTaTjhsZXrJfrFDGIYWUu5gyT57CCtkTKLpRb8rPs6bOIyqG+MW0vMnjRuaXVMhWBuqUpdPbj7+gSXtHjAwkxuy4P4MY+s//Weru1joVDw9629HVb5164qBf2flozjyNjY9NflZTTU7TpBLGA/8LXCN4JxHSKiqPD21K1T7JLPJCuxr/heHtBqEbNoRswTV4H1bRucsQoyEgPi2hWhhrNiNHARlojg5AFE76wfr7GQamuk9HInJooCUmSE+/RaFgZG14LN4VpOfCBJ+gjRwaNMDQWbHm45VUeBrTUM+tn8YnyMAN8T2zJ3LAK1/0DRdc2MBq5/tZX6F/ZJpBxCfZFTZcuL/npRaSsn++EC0JbUe0IYlRZcomE/HI4dQ4n0wlUMwr+VilYc5g6l8VKV/RmSY6LQbHf19aH+H9l/tDbwxb36ZfisTvnzR2cDDskNctI5rTQZrKpJLMA+pRdHjR+XYSlA1nlFSclFDuhvNmlycBbCsPRHk/RRg2TJ80sc8IGOVWCKsVnq0loPj680sFZSbV47tDt9+fFi60PDijMqQoaf0NTP8wQwp8OPpH3vWSmiKlkEq3xjHnxf16e33pJYz1uWZgC3R3lB+LK02HqHaSVlsqZPZ3ZJJAORgDqZcsnmf4Q/yGBYj5Bwz44Kvxg4LNqx31hc9HhxxwhVqVFRwJ8QK5zW82SjBXKusjkuKqIkT/foMv30ulPmU3tAYwgbAwxVYk9Y3eCFz93RVaYF8kqeZaQk2LDsiMf0NM09rZL+r/2rOM0bI80g2BFCEuejrhEaMLsWnEI3KO+SCJAds1FLk6eyNOXeRQfeK3owgHC+7uHQjxl3b2mQDGtcK0AwGoeBMkadgjNILvTg1+IpqA4pR75Ouxu5I2SZhWBOF0LqXsudsTVp1gHY4PTc3KIn3em31l9MQicSznQgPDSlC8HtGCnl5fZgMW2QiF5o/fQ9GpgC4bbOJSNiXVNtjMXaKhVFWCSzKqr38gYSq9GH+s6aHhSUUaO1LXX6lk57RMqH19ormdXHEhkW45Ve3XPEJyBFNpnuoz4cqD7yXQH/Ael6eu5NqOyvwCyaBpcmilleLLYyCKhvWMfqgIz+VGUaf34GxOZ2zYNGr6EdJR5hSc6jLo27DVfTm/Fv9hpCziUx05lMWVVO3vsB1hE8QD5DJc7YEzPLZLGiVJG3gomTFVh0VsPu6blFPIniOVsHjnMM0klLZ7AkIhnquNH0mQjebkxgCFz3tNlorEgJLi/03KAAAAAAAAKX+fLOOwcL5jX94bWH/Fs9sPnqGhflS1xtpWcgBN32rcF6jiy19c4NxcqJt8W1cQIP5vlMuF2S3M6gUKQiE5fC6N5ycJmGYfPFFORb/2nIy8CgdhpsjwMoYs06IMgFr2uPX9q+aQo8MB5hlaYjfJK/4DJOxkAw5GRyt/YFFV7fxf6opDhRwCbl79xgP2jhNjcANew59jPqvnT6nu0wWpPnLOwLVZkxjVzWuyEOSfZ6zty25nUChSEQnL4XRvOL6tk3Lo1B1yIdqK+S881m2D3wQnyBzsWLurhgqSrpu78N6wlxVhA0dsgnGVS43/mL5slciOKZpBnhxlV6botyg050jdyNfHKtZzJL/uRP0NULEXQJDvW+8frjUJl5ZT45MZXW1lOj2MOGN3LbU6mzFs06WlkP0R0QC3EnWhu0vl5GB+7OK/h6I2qVaJRjyEmBusWEWJ02O+11wmhV7wYGABocZuRAtZ4LJW8XHNamSeb/ODjt5DySgGDBqMYI5O9Nc1nI6gDAadq/nAQG+hpYCT5xY8BLPcglOU4Gno83V8oHyNAzSID3HZcKH5zb4YAFrsakAvWxjmuckIEr4gHL+QGItcY42x7IccvvJQPBY0Uces3X0cZfMy0eqEJkZFzEigZe3wbQr3DkqxOVNEd9kBs/NiBXISexLfZ6zBTHiza4Ehah4qyS0Mr+Dd+1hLr0brpR2YpBxby3YdGkMnDderERX/F2rFWNQzf+CRihQhVQlE7wQZUhBUe3760jz3VupCR8he52FhGiEIKCCkbuKER7LVpt7+2cY2I/IztdS9MHNf+VEpGvA+fCqsjud0Yeqv2ayb9oLOHhevhMtmuQOFS4CwFyfz6iy4ErYhXorJdIRblZTlvf3XUKSqBMQiCrYjNdgW4LRKzR0Gjr9NjRi8jLSux9HMKTx7DTcBSDgLT/IYdDQmftbvXgQDJJeAAAAA" alt="Erich Gutenberg Berufskolleg Köln">
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-badge"><svg class="ic" style="font-size:14px" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-building-factory-2"/></svg> Betriebspraktikum 2026</div>
+    <h1>Dein Guide zur Praktikumspräsentation</h1>
+    <p>Alles, was du während des Praktikums sammeln musst – Schritt für Schritt. Deine Präsentation dauert später 10–15&nbsp;Minuten.</p>
+  </div>
+
+  <nav>
+    <button class="active" onclick="showPanel('checklist', this)">
+      <svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-checklist"/></svg>Checkliste
+    </button>
+    <button onclick="showPanel('roadmap', this)">
+      <svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-route"/></svg>Zeitplan
+    </button>
+    <button onclick="showPanel('bewertung', this)">
+      <svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-award"/></svg>Bewertung
+    </button>
+  </nav>
+
+  <!-- ═══ CHECKLISTE ═══ -->
+  <div class="panel active" id="panel-checklist">
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span class="lbl" id="prog-label">0 von 32 erledigt</span>
+        <span class="pct" id="prog-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    </div>
+
+    <p class="section-label">Pflichtmodule</p>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggle('m1')">
+        <div class="module-icon icon-brand"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
+        <div class="module-info"><div class="module-title">Ausbildungsberuf</div><div class="module-sub" id="sub-m1">0 / 7 erledigt</div></div>
+        <svg class="ic" id="chev-m1" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </div>
+      <div class="module-body" id="body-m1">
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">In welchem Ausbildungsberuf habe ich mein Praktikum absolviert?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Welche persönlichen Anforderungen sind Voraussetzung für diesen Beruf?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Welche fachlichen Anforderungen sind Voraussetzung?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Welche Tätigkeiten üben Auszubildende aus?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">In welchen Unternehmen kann man sich bewerben?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Wie kann man sich nach der Abschlussprüfung weiterbilden?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Wie hoch ist die Ausbildungsvergütung?</div></div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggle('m2')">
+        <div class="module-icon icon-teal"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-building"/></svg></div>
+        <div class="module-info"><div class="module-title">Praktikumsbetrieb</div><div class="module-sub" id="sub-m2">0 / 5 erledigt</div></div>
+        <svg class="ic" id="chev-m2" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </div>
+      <div class="module-body" id="body-m2">
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Branche, Unternehmensform, Standort(e) und Aufbau (Organigramm)?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Welche Produkte / Dienstleistungen werden angeboten?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Wie viele Mitarbeiterinnen und Mitarbeiter gibt es?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Texte, Grafiken und Bilder über das Unternehmen gesammelt?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Wie kommt man an weitere Informationen (Homepage, PR-Abteilung)?</div></div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggle('m3')">
+        <div class="module-icon icon-purple"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-user-check"/></svg></div>
+        <div class="module-info"><div class="module-title">Interview: Ausbilder/in</div><div class="module-sub" id="sub-m3">0 / 11 erledigt</div></div>
+        <svg class="ic" id="chev-m3" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </div>
+      <div class="module-body" id="body-m3">
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Welche Berufe werden im Betrieb ausgeübt?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Wie viele Auszubildende gibt es?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Wie sind die Chancen auf eine Übernahme nach der Ausbildung?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Welche allgemeinen Anforderungen stellt der Betrieb an Azubis?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Gibt es Weiterbildungsmaßnahmen für Azubis und Mitarbeitende?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Was gefällt dem/der Ausbilder/in besonders an den eigenen Aufgaben?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Welche drei Eigenschaften werden bei Azubis am meisten geschätzt?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">In welchen Berufen werden neue Azubis gesucht?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Bis wann sollte ich mich spätestens bewerben?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Würde er/sie mir eine Bewerbung empfehlen? (mit Begründung)</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Vorstellung des Berufs und Unternehmens inkl. Organigramm</div></div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggle('m4')">
+        <div class="module-icon icon-teal"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-users"/></svg></div>
+        <div class="module-info"><div class="module-title">Interview: Auszubildende/r</div><div class="module-sub" id="sub-m4">0 / 8 erledigt</div></div>
+        <svg class="ic" id="chev-m4" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </div>
+      <div class="module-body" id="body-m4">
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Warum hat er/sie sich für diesen Beruf entschieden?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Warum hat er/sie sich für diesen Betrieb entschieden?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Was gefällt ihm/ihr besonders gut an der Ausbildung?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Was gefällt ihm/ihr weniger gut?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Was waren Hürden bei der Ausbildungsplatzsuche?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Worauf sollte ich bei der Suche nach einem Ausbildungsplatz achten?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Was lernt er/sie in der Berufsschule?</div></div>
+        <div class="check-item" onclick="check(this)"><div class="check-box"></div><div class="check-text">Wer hat ihn/sie bei der Berufswahl unterstützt?</div></div>
+      </div>
+    </div>
+
+    <p class="section-label">Wahlmodul – wähle eines von dreien</p>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggle('mw')">
+        <div class="module-icon icon-amber"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-sparkles"/></svg></div>
+        <div class="module-info"><div class="module-title">Dein Wahlmodul</div><div class="module-sub" id="sub-mw">Noch nicht gewählt</div></div>
+        <svg class="ic" id="chev-mw" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </div>
+      <div class="module-body" id="body-mw">
+        <div class="wahl-tabs">
+          <button class="wahl-tab" id="tab-a" onclick="selectWahl('a')"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-clock"/></svg>Arbeitstag</button>
+          <button class="wahl-tab" id="tab-b" onclick="selectWahl('b')"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-scale"/></svg>Pro &amp; Contra</button>
+          <button class="wahl-tab" id="tab-c" onclick="selectWahl('c')"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-movie"/></svg>Video</button>
+        </div>
+        <div class="wahl-hint" id="wahl-hint">
+          <svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-hand-finger"/></svg>
+          Tippe auf eine der drei Optionen, um die Aufgabe zu sehen
+        </div>
+        <div class="wahl-desc" id="wahl-desc"></div>
+        <div id="wahl-check-wrap">
+          <div class="check-item" onclick="check(this)" style="margin-top:4px"><div class="check-box"></div><div class="check-text">Wahlmodul ausgearbeitet und für die Präsentation vorbereitet</div></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label">Abgabe &amp; Termin</p>
+    <div class="info-card">
+      <div class="info-icon"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-calendar-event"/></svg></div>
+      <div><div class="info-title">Abgabe rechtzeitig vor den Sommerferien</div><div class="info-sub">Notizen und Materialien über die Aufgabenfunktion in Microsoft Teams hochladen. Dein/e Klassenlehrer/in erstellt dafür eine Aufgabe im Klassenteam.</div></div>
+    </div>
+    <div class="note-bar">
+      <svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-info-circle"/></svg> Die Präsentation findet zu Beginn des neuen Schuljahres im Fach IW statt – mindestens 10, maximal 15 Minuten. Die Note geht in die sonstige Leistung ein.
+    </div>
+  </div>
+
+  <!-- ═══ ROADMAP ═══ -->
+  <div class="panel" id="panel-roadmap">
+    <div class="roadmap">
+      <div class="roadmap-title">Dein Zeitplan</div>
+      <div class="roadmap-sub">Von der ersten Woche im Betrieb bis zur fertigen Präsentation</div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot done"></div>
+          <div class="tl-card">
+            <div class="tl-tag tag-done">Erledigt</div>
+            <div class="tl-date">Vor dem Praktikum</div>
+            <div class="tl-heading">Vorbereitung</div>
+            <div class="tl-body">Du hast diesen Guide erhalten und weißt, was dich erwartet.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot current"></div>
+          <div class="tl-card current">
+            <div class="tl-tag tag-now">Jetzt aktiv</div>
+            <div class="tl-date">Während des Praktikums</div>
+            <div class="tl-heading">Beobachten &amp; Notizen sammeln</div>
+            <div class="tl-body">
+              Frage nach, beobachte und notiere – und arbeite alle Pflichtmodule ab.
+              <ul>
+                <li>Infos zum Ausbildungsberuf recherchieren</li>
+                <li>Infos über den Betrieb sammeln</li>
+                <li>Interview mit Ausbilder/in führen</li>
+                <li>Interview mit Auszubildende/m führen</li>
+                <li>Wahlmodul bearbeiten</li>
+              </ul>
+            </div>
+            <div class="tl-chips"><span class="chip">4 Pflichtmodule</span><span class="chip amber">1 Wahlmodul</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-tag tag-soon">Bald fällig</div>
+            <div class="tl-date">Letzte Praktikumswoche</div>
+            <div class="tl-heading">Materialien hochladen</div>
+            <div class="tl-body">Alle Notizen und gesammelten Materialien über die Aufgabenfunktion in Microsoft Teams hochladen.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-tag tag-later">Sommerferien</div>
+            <div class="tl-date">In den Ferien</div>
+            <div class="tl-heading">Pause</div>
+            <div class="tl-body">Du musst nichts tun – deine Notizen sind bereits hochgeladen und sicher gespeichert.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-tag tag-later">Neues Schuljahr</div>
+            <div class="tl-date">Im Fach IW</div>
+            <div class="tl-heading">Präsentation erstellen</div>
+            <div class="tl-body">Auf Basis deiner Notizen erstellst du eine PowerPoint-Präsentation. Achte auf diese Qualitätskriterien:</div>
+            <div class="tl-chips"><span class="chip">Schrift ≥ 20 pt</span><span class="chip">Nur Stichpunkte</span><span class="chip teal">Fotos einbinden</span><span class="chip purple">Gute Gliederung</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-tag tag-later">Ziel</div>
+            <div class="tl-date">Schuljahr 2026/27</div>
+            <div class="tl-heading">Präsentation halten</div>
+            <div class="tl-body">Du präsentierst deinen Mitschüler/innen, was du erlebt hast – 10 bis 15 Minuten.</div>
+            <div class="tl-chips"><span class="chip">10 – 15 Minuten</span><span class="chip amber">Note: sonstige Leistung</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ BEWERTUNG ═══ -->
+  <div class="panel" id="panel-bewertung">
+    <div class="bew-wrap">
+      <div class="bew-title">Bewertungsvorschau</div>
+      <div class="bew-intro">So bewertet deine Lehrkraft die Präsentation. Tippe auf ein Kriterium und schätze dich selbst ein, um zu sehen, ob du auf einem guten Weg bist.</div>
+
+      <div class="summary-bar">
+        <div class="summary-score" id="bew-score">–</div>
+        <div><div class="summary-label">Deine Selbsteinschätzung</div><div class="summary-hint" id="bew-hint">Noch keine Kriterien bewertet</div></div>
+      </div>
+
+      <div class="bew-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#FCEBEB;border:1px solid #A32D2D"></div> − −</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--amber-50);border:1px solid var(--amber-600)"></div> −</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--teal-50);border:1px solid var(--teal-600)"></div> +</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green-50);border:1px solid var(--green-600)"></div> + +</div>
+      </div>
+
+      <div class="bew-section">
+        <div class="bew-section-header" onclick="toggleBew('b1')">
+          <div class="module-icon icon-brand"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
+          <div class="bew-section-title">Ausbildungsberuf</div>
+          <svg class="ic" id="bchev-b1" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </div>
+        <div class="bew-section-body" id="bbody-b1">
+          <div class="bew-row"><div class="bew-row-text">Welchen Beruf ich absolviert habe</div><div class="stars"><button class="star s1" onclick="rate(this,'b1-1',1)">− −</button><button class="star s2" onclick="rate(this,'b1-1',2)">−</button><button class="star s3" onclick="rate(this,'b1-1',3)">+</button><button class="star s4" onclick="rate(this,'b1-1',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Persönliche &amp; fachliche Anforderungen</div><div class="stars"><button class="star s1" onclick="rate(this,'b1-2',1)">− −</button><button class="star s2" onclick="rate(this,'b1-2',2)">−</button><button class="star s3" onclick="rate(this,'b1-2',3)">+</button><button class="star s4" onclick="rate(this,'b1-2',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Typische Tätigkeiten von Azubis</div><div class="stars"><button class="star s1" onclick="rate(this,'b1-3',1)">− −</button><button class="star s2" onclick="rate(this,'b1-3',2)">−</button><button class="star s3" onclick="rate(this,'b1-3',3)">+</button><button class="star s4" onclick="rate(this,'b1-3',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Weiterbildung nach der Abschlussprüfung</div><div class="stars"><button class="star s1" onclick="rate(this,'b1-4',1)">− −</button><button class="star s2" onclick="rate(this,'b1-4',2)">−</button><button class="star s3" onclick="rate(this,'b1-4',3)">+</button><button class="star s4" onclick="rate(this,'b1-4',4)">+ +</button></div></div>
+        </div>
+      </div>
+
+      <div class="bew-section">
+        <div class="bew-section-header" onclick="toggleBew('b2')">
+          <div class="module-icon icon-teal"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-building"/></svg></div>
+          <div class="bew-section-title">Praktikumsbetrieb</div>
+          <svg class="ic" id="bchev-b2" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </div>
+        <div class="bew-section-body" id="bbody-b2">
+          <div class="bew-row"><div class="bew-row-text">Branche, Rechtsform &amp; Struktur</div><div class="stars"><button class="star s1" onclick="rate(this,'b2-1',1)">− −</button><button class="star s2" onclick="rate(this,'b2-1',2)">−</button><button class="star s3" onclick="rate(this,'b2-1',3)">+</button><button class="star s4" onclick="rate(this,'b2-1',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Produkte / Dienstleistungen &amp; Mitarbeiterzahl</div><div class="stars"><button class="star s1" onclick="rate(this,'b2-2',1)">− −</button><button class="star s2" onclick="rate(this,'b2-2',2)">−</button><button class="star s3" onclick="rate(this,'b2-2',3)">+</button><button class="star s4" onclick="rate(this,'b2-2',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Texte, Bilder und Grafiken integriert</div><div class="stars"><button class="star s1" onclick="rate(this,'b2-3',1)">− −</button><button class="star s2" onclick="rate(this,'b2-3',2)">−</button><button class="star s3" onclick="rate(this,'b2-3',3)">+</button><button class="star s4" onclick="rate(this,'b2-3',4)">+ +</button></div></div>
+        </div>
+      </div>
+
+      <div class="bew-section">
+        <div class="bew-section-header" onclick="toggleBew('b3')">
+          <div class="module-icon icon-purple"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-message-dots"/></svg></div>
+          <div class="bew-section-title">Interviews</div>
+          <svg class="ic" id="bchev-b3" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </div>
+        <div class="bew-section-body" id="bbody-b3">
+          <div class="bew-row"><div class="bew-row-text">Interview mit Ausbilder/in vollständig</div><div class="stars"><button class="star s1" onclick="rate(this,'b3-1',1)">− −</button><button class="star s2" onclick="rate(this,'b3-1',2)">−</button><button class="star s3" onclick="rate(this,'b3-1',3)">+</button><button class="star s4" onclick="rate(this,'b3-1',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Interview mit Auszubildende/m vollständig</div><div class="stars"><button class="star s1" onclick="rate(this,'b3-2',1)">− −</button><button class="star s2" onclick="rate(this,'b3-2',2)">−</button><button class="star s3" onclick="rate(this,'b3-2',3)">+</button><button class="star s4" onclick="rate(this,'b3-2',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Gewähltes Wahlmodul integriert</div><div class="stars"><button class="star s1" onclick="rate(this,'b3-3',1)">− −</button><button class="star s2" onclick="rate(this,'b3-3',2)">−</button><button class="star s3" onclick="rate(this,'b3-3',3)">+</button><button class="star s4" onclick="rate(this,'b3-3',4)">+ +</button></div></div>
+        </div>
+      </div>
+
+      <div class="bew-section">
+        <div class="bew-section-header" onclick="toggleBew('b4')">
+          <div class="module-icon icon-amber"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-presentation"/></svg></div>
+          <div class="bew-section-title">Präsentation (Folien)</div>
+          <svg class="ic" id="bchev-b4" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </div>
+        <div class="bew-section-body" id="bbody-b4">
+          <div class="bew-row"><div class="bew-row-text">Zielgruppengerechtes Layout</div><div class="stars"><button class="star s1" onclick="rate(this,'b4-1',1)">− −</button><button class="star s2" onclick="rate(this,'b4-1',2)">−</button><button class="star s3" onclick="rate(this,'b4-1',3)">+</button><button class="star s4" onclick="rate(this,'b4-1',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Sinnvolle Gliederung</div><div class="stars"><button class="star s1" onclick="rate(this,'b4-2',1)">− −</button><button class="star s2" onclick="rate(this,'b4-2',2)">−</button><button class="star s3" onclick="rate(this,'b4-2',3)">+</button><button class="star s4" onclick="rate(this,'b4-2',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Folien nicht überfrachtet, nur Stichpunkte</div><div class="stars"><button class="star s1" onclick="rate(this,'b4-3',1)">− −</button><button class="star s2" onclick="rate(this,'b4-3',2)">−</button><button class="star s3" onclick="rate(this,'b4-3',3)">+</button><button class="star s4" onclick="rate(this,'b4-3',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Schriftgröße mindestens 20 pt</div><div class="stars"><button class="star s1" onclick="rate(this,'b4-4',1)">− −</button><button class="star s2" onclick="rate(this,'b4-4',2)">−</button><button class="star s3" onclick="rate(this,'b4-4',3)">+</button><button class="star s4" onclick="rate(this,'b4-4',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Gute Kontraste (nicht Rot/Grün)</div><div class="stars"><button class="star s1" onclick="rate(this,'b4-5',1)">− −</button><button class="star s2" onclick="rate(this,'b4-5',2)">−</button><button class="star s3" onclick="rate(this,'b4-5',3)">+</button><button class="star s4" onclick="rate(this,'b4-5',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Fotos aus dem Betrieb eingebunden</div><div class="stars"><button class="star s1" onclick="rate(this,'b4-6',1)">− −</button><button class="star s2" onclick="rate(this,'b4-6',2)">−</button><button class="star s3" onclick="rate(this,'b4-6',3)">+</button><button class="star s4" onclick="rate(this,'b4-6',4)">+ +</button></div></div>
+        </div>
+      </div>
+
+      <div class="bew-section">
+        <div class="bew-section-header" onclick="toggleBew('b5')">
+          <div class="module-icon icon-green"><svg class="ic" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-microphone"/></svg></div>
+          <div class="bew-section-title">Vortrag</div>
+          <svg class="ic" id="bchev-b5" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </div>
+        <div class="bew-section-body" id="bbody-b5">
+          <div class="bew-row"><div class="bew-row-text">Flüssige, freie Rede (kein Ablesen)</div><div class="stars"><button class="star s1" onclick="rate(this,'b5-1',1)">− −</button><button class="star s2" onclick="rate(this,'b5-1',2)">−</button><button class="star s3" onclick="rate(this,'b5-1',3)">+</button><button class="star s4" onclick="rate(this,'b5-1',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Blickkontakt ins Plenum</div><div class="stars"><button class="star s1" onclick="rate(this,'b5-2',1)">− −</button><button class="star s2" onclick="rate(this,'b5-2',2)">−</button><button class="star s3" onclick="rate(this,'b5-2',3)">+</button><button class="star s4" onclick="rate(this,'b5-2',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Mimik, Gestik und Körpersprache</div><div class="stars"><button class="star s1" onclick="rate(this,'b5-3',1)">− −</button><button class="star s2" onclick="rate(this,'b5-3',2)">−</button><button class="star s3" onclick="rate(this,'b5-3',3)">+</button><button class="star s4" onclick="rate(this,'b5-3',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Angemessene Lautstärke und Tempo</div><div class="stars"><button class="star s1" onclick="rate(this,'b5-4',1)">− −</button><button class="star s2" onclick="rate(this,'b5-4',2)">−</button><button class="star s3" onclick="rate(this,'b5-4',3)">+</button><button class="star s4" onclick="rate(this,'b5-4',4)">+ +</button></div></div>
+          <div class="bew-row"><div class="bew-row-text">Verweise auf Bilder und Beispiele</div><div class="stars"><button class="star s1" onclick="rate(this,'b5-5',1)">− −</button><button class="star s2" onclick="rate(this,'b5-5',2)">−</button><button class="star s3" onclick="rate(this,'b5-5',3)">+</button><button class="star s4" onclick="rate(this,'b5-5',4)">+ +</button></div></div>
+        </div>
+      </div>
+
+      <div class="footer-mark">Erich Gutenberg Berufskolleg Köln</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const wahlData = {
+    a: { title: 'Typischer Arbeitstag', desc: 'Beschreibe schriftlich einen typischen Arbeitstag: Wie sieht dein Arbeitsplatz aus? Wer erteilt Aufträge? Welche Tätigkeiten haben sich täglich wiederholt? Was hat dir gut oder weniger gut gefallen?' },
+    b: { title: 'Pro & Contra', desc: 'Liste auf, was dir am Beruf gefällt (Pro) und was dich stört (Contra). Denk auch an körperliche Belastung und gesundheitliche Aspekte. Eine Contra kann viel aufwiegen – aber auch umgekehrt.' },
+    c: { title: 'Mein persönliches Highlight', desc: 'Erstelle ein kurzes Video (1–3 Min., mind. 3 Szenen) zu einem besonderen Erlebnis. Kläre vorher die Erlaubnis des Betriebs und hole das schriftliche Einverständnis filmender Personen ein.' }
+  };
+  let wahlSelected = null;
+  const TOTAL = 32;
+  const ratings = {};
+
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggle(id) {
+    document.getElementById('body-' + id).classList.toggle('open');
+    document.getElementById('chev-' + id).classList.toggle('open');
+  }
+
+  function check(item) {
+    item.querySelector('.check-box').classList.toggle('checked');
+    item.querySelector('.check-text').classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('#panel-checklist .check-box');
+    let done = 0;
+    all.forEach(b => { if (b.classList.contains('checked')) done++; });
+    const pct = Math.round((done / TOTAL) * 100);
+    document.getElementById('prog').style.width = pct + '%';
+    document.getElementById('prog-label').textContent = done + ' von ' + TOTAL + ' erledigt';
+    document.getElementById('prog-pct').textContent = pct + '%';
+
+    ['m1','m2','m3','m4'].forEach(id => {
+      const body = document.getElementById('body-' + id);
+      const items = body.querySelectorAll('.check-box');
+      const d = Array.from(items).filter(b => b.classList.contains('checked')).length;
+      const sub = document.getElementById('sub-' + id);
+      sub.textContent = d + ' / ' + items.length + ' erledigt';
+      sub.classList.toggle('complete', d === items.length);
+    });
+
+    const wBox = document.querySelector('#body-mw .check-box');
+    const sub = document.getElementById('sub-mw');
+    if (wahlSelected) {
+      if (wBox && wBox.classList.contains('checked')) {
+        sub.textContent = wahlData[wahlSelected].title + ' – erledigt';
+        sub.classList.add('complete');
+      } else {
+        sub.textContent = wahlData[wahlSelected].title + ' gewählt';
+        sub.classList.remove('complete');
+      }
+    }
+  }
+
+  function selectWahl(key) {
+    wahlSelected = key;
+    ['a','b','c'].forEach(k => document.getElementById('tab-' + k).classList.toggle('active', k === key));
+    const d = wahlData[key];
+    const desc = document.getElementById('wahl-desc');
+    desc.innerHTML = '<strong>' + d.title + '</strong>' + d.desc;
+    desc.classList.add('show');
+    document.getElementById('wahl-hint').style.display = 'none';
+    document.getElementById('wahl-check-wrap').classList.add('show');
+    updateProgress();
+  }
+
+  function toggleBew(id) {
+    document.getElementById('bbody-' + id).classList.toggle('open');
+    document.getElementById('bchev-' + id).classList.toggle('open');
+  }
+
+  function rate(btn, key, val) {
+    btn.closest('.stars').querySelectorAll('.star').forEach((s,i) => {
+      s.classList.toggle('sel', i + 1 === val);
+    });
+    ratings[key] = val;
+    updateBewSummary();
+  }
+
+  function updateBewSummary() {
+    const vals = Object.values(ratings);
+    if (!vals.length) return;
+    const avg = vals.reduce((a,b) => a+b, 0) / vals.length;
+    const labels = ['', '− −', '−', '+', '+ +'];
+    const colors = ['', '#A32D2D', 'var(--amber-600)', 'var(--teal-600)', 'var(--green-600)'];
+    const r = Math.round(avg);
+    const el = document.getElementById('bew-score');
+    el.textContent = labels[r] || '–';
+    el.style.color = colors[r] || 'var(--text-3)';
+    document.getElementById('bew-hint').textContent = vals.length + ' von 21 Kriterien bewertet';
+  }
+</script>
+</body>
+</html>
